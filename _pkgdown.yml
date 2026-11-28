@@ -1,0 +1,74 @@
+url: https://aura-lab-siue.github.io/v2v-r/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#922619"
+    link-color: "#922619"
+
+navbar:
+  structure:
+    left: [reference, errors, news]
+    right: [search, github]
+  components:
+    errors:
+      text: Common errors
+      href: reference/common_errors.html
+
+reference:
+- title: Setup
+  desc: Check that R, Quarto, and the course packages are ready.
+  contents:
+  - setup
+- title: Data
+  desc: Load the Twitch corpus, draw a sample, and get it ready to code.
+  contents:
+  - twitch_chat
+  - twitch_streams
+  - twitch_channels
+  - twitch_viewers_over_time
+  - sample_messages
+  - clean_dates
+  - join_chat_streams
+  - flag_outliers
+  - write_coding_form
+- title: Datasets
+  desc: The small sample tables that ship inside the package.
+  contents:
+  - twitch_chat_sample
+  - twitch_streams_sample
+  - twitch_channels_sample
+  - twitch_viewers_sample
+- title: Reliability
+  contents:
+  - reliability
+- title: Tests
+  desc: One-line statistical tests and tables.
+  contents:
+  - crosstab
+  - run_t_test
+  - run_chi_square
+  - run_anova
+  - run_regression
+- title: Portfolio
+  desc: Make and publish the White Paper project.
+  contents:
+  - new_portfolio
+  - deploy_portfolio
+- title: Presentation
+  desc: Tables, the plot theme, and the course colors.
+  contents:
+  - pretty_table
+  - theme_v2v
+  - scale_v2v
+  - scale_v2v_continuous
+  - v2v_pal
+  - v2v_colours
+- title: Common errors
+  desc: What an R error message means and what to do next.
+  contents:
+  - common_errors
+- title: Other
+  contents:
+  - "`%>%`"
+  - v2v-package
