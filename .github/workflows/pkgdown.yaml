@@ -1,5 +1,5 @@
 # Builds the package guide (pkgdown) and publishes it to the gh-pages branch,
-# which GitHub Pages serves at https://aura-lab.siue.edu/v2v-r/.
+# which GitHub Pages serves at https://aura-lab-siue.github.io/v2v-r/.
 on:
   push:
     branches: [main]
