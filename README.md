@@ -31,7 +31,7 @@ All source data was collected by the package author from public Twitch IRC and t
 
 ```r
 # install.packages("remotes")
-remotes::install_github("AURA-Lab-SIUE/v2v-r")
+remotes::install_github("AURA-Lab-SIUE/v2v-r", upgrade = "never")
 ```
 
 ## Quick start
