@@ -1,0 +1,18 @@
+// House contrast floor is 5:1. pkgdown's default code colors and the code
+// inside links fall below it, so these override them.
+a code, .external-link > code { color: inherit; }
+pre code span.st, code span.st { color: #1d5e20; }
+pre code span.co, code span.co { color: #4e5a60; }
+pre code span.fu, code span.fu { color: #6a2a8a; }
+pre code span.dv, code span.dv, pre code span.fl, code span.fl { color: #8a3b00; }
+
+// On a phone, wrap long code lines instead of scrolling them sideways, so
+// no code block needs keyboard scrolling.
+@media (max-width: 575.98px) {
+  pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+// Example output prints tibble notes in light grey and errors in a bright red
+// inline; darken both to clear 5:1 on the code background.
+pre span[style*="#949494"], pre span[style*="#BCBCBC"], pre span[style*="#555555"] { color: #4e5a60 !important; }
+pre span[style*="#BB0000"] { color: #8f1d1d !important; }
