@@ -1,0 +1,8 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles: {}
+last_built: 2026-11-28T16:36Z
+urls:
+  reference: https://aura-lab-siue.github.io/v2v-r/reference
+  article: https://aura-lab-siue.github.io/v2v-r/articles
