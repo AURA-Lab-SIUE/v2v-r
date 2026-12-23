@@ -3,7 +3,9 @@
 #' Wraps [stats::t.test()] (Welch variant, unequal-variance default) and
 #' computes Cohen's d as the effect-size measure. Prints a student-legible
 #' summary and returns the full results invisibly for further inspection.
-#' Introduced in Chapter 13.
+#'
+#' Chapter 13 teaches the plain calls, `t.test()` and `effectsize::cohens_d()`;
+#' this helper stays for work already written with it.
 #'
 #' Cohen's d benchmarks (Cohen, 1988): 0.2 = small, 0.5 = medium, 0.8 = large.
 #' Below 0.2 is described as negligible.
@@ -141,7 +143,10 @@ data_label <- function(expr) {
 #'
 #' Wraps [stats::chisq.test()] and computes Cramer's V as the effect-size
 #' measure. Prints a student-legible summary and returns the full results
-#' invisibly. Introduced in Chapter 13.
+#' invisibly.
+#'
+#' Chapter 13 teaches the plain calls, `chisq.test()` and
+#' `effectsize::cramers_v()`; this helper stays for work already written with it.
 #'
 #' Cramer's V benchmarks (Cohen, 1988): 0.1 = small, 0.3 = medium, 0.5 = large.
 #'

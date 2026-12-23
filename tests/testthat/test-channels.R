@@ -38,3 +38,17 @@ test_that("write_coding_form() writes three columns once and never overwrites", 
 test_that("write_coding_form() refuses a table without the three columns", {
   expect_error(write_coding_form(tibble::tibble(id = 1)), "missing columns")
 })
+
+test_that("twitch_channels() prints the steps it stands for, and they rebuild the labels", {
+  withr::local_options(rlib_message_verbosity = "verbose", v2v.show_equivalent = TRUE)
+  rlang::reset_message_verbosity("v2v_equivalent_twitch_channels")
+  msg <- conditionMessage(rlang::catch_cnd(twitch_channels(), "message"))
+  code <- sub("^.*?is the same as: ", "", msg)
+  code <- sub("It also adds the audience columns.*$", "", code)
+  streams <- twitch_streams()
+  env <- rlang::env(asNamespace("dplyr"), streams = streams)
+  rebuilt <- eval(parse(text = trimws(code)), env)
+  shipped <- dplyr::select(twitch_channels(), "channel", "main_game", "is_gaming")
+  expect_equal(nrow(rebuilt), 50)
+  expect_equal(dplyr::arrange(rebuilt, .data$channel), shipped, ignore_attr = TRUE)
+})

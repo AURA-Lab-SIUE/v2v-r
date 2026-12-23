@@ -15,6 +15,7 @@
 #'   geom_point() +
 #'   theme_v2v()
 #'
+#' @importFrom ggplot2 %+replace%
 #' @export
 theme_v2v <- function(base_size = 12, base_family = "") {
   ggplot2::theme_minimal(base_size = base_size, base_family = base_family) %+replace%

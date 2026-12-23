@@ -5,10 +5,8 @@
 # Or from R:                   source("data-raw/build_fixtures.R")
 #
 # The source CSVs in this directory were extracted from the 1.6 GB
-# twitch_backup.sql pg_dump by the pipeline at
-#   D:/hub/academic/research/sim-lab/v2v/data/
-# (extract.py -> eda.py -> sample.py). Re-running that pipeline regenerates
-# the CSVs deterministically (seed = 20261113).
+# twitch_backup pg_dump archive (seed = 20261113). The archive and the
+# extraction scripts are not part of this repository.
 
 library(readr)
 library(tibble)

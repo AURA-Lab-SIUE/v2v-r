@@ -2,7 +2,7 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/AURA-Lab-SIUE/v2v-r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/AURA-Lab-SIUE/v2v-r/actions/workflows/R-CMD-check.yaml)
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
 
 Companion R package for the open educational resource [*Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code*](https://aura-lab.siue.edu/v2v/) by Alex P. Leith. Used in SIUE MC-451 (Research Methods) and MC-501 (Graduate).
@@ -25,7 +25,7 @@ A sibling template, [mc427-codespace](https://github.com/AURA-Lab-SIUE/mc427-cod
 - **`twitch_streams_sample`**: ~32,000 stream snapshots for the same 50 channels and the same collection window.
 - A small set of pedagogical helpers the textbook introduces chapter by chapter.
 
-All source data was collected by the package author from public Twitch IRC and the public Twitch API in November 2018. Three published manuscripts have analyzed adjacent slices of this data infrastructure under an exempt-by-design IRB determination based on the public-channel basis.
+All source data was collected by the package author from public Twitch IRC and the public Twitch API in November 2018, during the author's dissertation research at Michigan State University. That dissertation was filed with the university as not involving human subjects, with no IRB protocol. The messages are public chat, recorded without interaction with any user.
 
 ## Install
 
@@ -54,7 +54,10 @@ joined <- join_chat_streams(chat, streams)
 # Stratified sample for a coding exercise
 sample_messages(chat, n_per_channel = 50)
 
-# Compute intercoder reliability
+# Compute intercoder reliability: two coding rules applied to the same messages
+msgs    <- twitch_chat(channels = "bobross")
+coder_a <- grepl("LULW|Pog|OMEGALUL", msgs$message)
+coder_b <- grepl("LULW|Pog|OMEGALUL|Kappa", msgs$message)
 reliability(coder_a, coder_b, method = "kappa")
 ```
 
@@ -63,13 +66,21 @@ reliability(coder_a, coder_b, method = "kappa")
 | Function | Chapter | Purpose |
 |---|---|---|
 | `setup()` | 2 | Validate the student toolchain (R packages, Quarto CLI, Git) |
-| `new_portfolio()` | 2 | Scaffold a Quarto portfolio project with the canonical folder layout |
+| `new_portfolio()` | 9 | Scaffold a Quarto portfolio project with the canonical folder layout |
 | `twitch_chat()` | 9 | Load `twitch_chat_sample`, optionally filtered |
 | `twitch_streams()` | 9 | Load `twitch_streams_sample`, optionally filtered |
-| `sample_messages()` | 10 | Stratified random sample by channel |
+| `sample_messages()` | 10 | Stratified random sample by channel. The chapter teaches the dplyr pipeline; kept for earlier work |
 | `reliability()` | 10 | Cohen's kappa or Krippendorff's alpha, with Landis & Koch labels |
-| `clean_dates()` | 11 | Convert bigint-millisecond timestamps to POSIXct |
-| `join_chat_streams()` | 11 | Asof-join chat to nearest-prior stream snapshot |
+| `clean_dates()` | 11 | Convert bigint-millisecond timestamps to POSIXct. The chapter teaches `as_datetime()`; kept for earlier work |
+| `join_chat_streams()` | 11 | Asof-join chat to nearest-prior stream snapshot. The chapter teaches `left_join()`; kept for earlier work |
+| `twitch_channels()` | 11 | Load the channel lookup table: main game, gaming or not, viewer band |
+| `twitch_viewers_over_time()` | 12 | Load six-hour viewer totals by game category |
+| `pretty_table()` | 12 | Print a data frame as a formatted table |
+| `theme_v2v()`, `scale_color_v2v()`, `scale_fill_v2v()` | 12 | Plot theme and colorblind-safe palette |
+| `run_t_test()`, `run_chi_square()` | 13 | One-line tests that print the statistic, the effect size, and the plain R call. The chapter teaches `t.test()` and `chisq.test()`; kept for earlier work |
+| `deploy_portfolio()` | 14 | Render the portfolio and publish it to GitHub Pages |
+
+The course hub also uses `write_coding_form()`, `crosstab()`, `flag_outliers()`, `run_anova()`, and `run_regression()`. Every function has a help page: type `?` and its name, such as `?run_anova`. When R prints an error you do not recognize, `?common_errors` lists the frequent ones and their fixes.
 
 ## The data in 90 seconds
 

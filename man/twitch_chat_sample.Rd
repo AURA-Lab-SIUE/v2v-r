@@ -35,16 +35,11 @@ Convert with \code{\link[=clean_dates]{clean_dates()}} or
 }
 }
 \source{
-1.6 GB (1,717,079,040 byte) tar-format \code{pg_dump} archive, filename
-\code{twitch_backup} with no extension, held on the lab's One Touch volume at
-\code{nonacademic/D_drive/Dissertation/Data/twitch_backup}. The path
-\verb{D:/hub/archive/grad-school/dissertation/twitch_backup.sql} cited in
-earlier versions was a Windows drive letter that no longer resolves, and
-named the wrong extension and archive format.
-(Alex Leith dissertation backup, November 2018). Sampled with
-\code{set.seed(20261113)}. See \code{data-raw/manifest.json} (or the V2V data
-report) for the full sampling design, per-channel breakdown, and
-chapter-keyed analytical results.
+A 1.6 GB (1,717,079,040 byte) tar-format \code{pg_dump} archive named
+\code{twitch_backup} (Alex Leith dissertation backup, November 2018), held by
+the AURA Lab. Sampled with \code{set.seed(20261113)}. The V2V data report,
+also held by the lab, has the full sampling design, per-channel
+breakdown, and chapter-keyed analytical results.
 }
 \usage{
 twitch_chat_sample

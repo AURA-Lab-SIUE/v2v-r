@@ -30,10 +30,11 @@ focal corpus this is 11 of 35,267 rows (0.03\%).
 \description{
 For each row in \code{chat}, finds the most recent row in \code{streams} for the
 same channel where \code{streams$ts <= chat$ts} and attaches the snapshot's
-\code{game}, \code{viewers}, and (when present) \code{is_gaming} columns. This is the
-canonical Chapter 11 join pattern: students see that chat messages live
-in continuous time but stream metadata lives in periodic snapshots, and
-an asof join is the bridge.
+\code{game}, \code{viewers}, and (when present) \code{is_gaming} columns. Chat messages
+arrive in continuous time and stream metadata in periodic snapshots, and
+an asof join is the bridge. Chapter 11 teaches the same join with
+\code{left_join()} and \code{join_by()}; this function stays for work already
+written with it.
 }
 \details{
 Both inputs must have a \code{ts} column of class POSIXct. Build it with

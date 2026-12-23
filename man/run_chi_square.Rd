@@ -22,9 +22,12 @@ A list (returned invisibly) with elements \code{chi_sq}, \code{df},
 \description{
 Wraps \code{\link[stats:chisq.test]{stats::chisq.test()}} and computes Cramer's V as the effect-size
 measure. Prints a student-legible summary and returns the full results
-invisibly. Introduced in Chapter 13.
+invisibly.
 }
 \details{
+Chapter 13 teaches the plain calls, \code{chisq.test()} and
+\code{effectsize::cramers_v()}; this helper stays for work already written with it.
+
 Cramer's V benchmarks (Cohen, 1988): 0.1 = small, 0.3 = medium, 0.5 = large.
 }
 \examples{

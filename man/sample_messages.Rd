@@ -24,15 +24,18 @@ A tibble with the same columns as \code{chat}, with up to
 \description{
 Returns a balanced sample with \code{n_per_channel} rows from each distinct
 value of \code{chat$channel}. Channels with fewer than \code{n_per_channel} rows
-contribute all of their rows. Chapter 10 introduces this function as
-the pedagogically correct alternative to a naive
-\code{dplyr::slice_sample(n)}, which produces biased coverage when channels
-have unequal volume.
+contribute all of their rows. A plain \code{dplyr::slice_sample()} over the
+whole table covers channels unevenly, because their volumes differ.
+}
+\details{
+Chapter 10 teaches the same draw as a pipeline: \code{set.seed()}, then
+\code{group_by(channel) \%>\% slice_sample(n = 30) \%>\% ungroup()}. This function
+stays for work already written with it.
 }
 \examples{
 library(v2v)
 
-# Default: 100 messages from each of the 8 focal channels
+# Default: up to 100 messages from each channel
 sample_messages(twitch_chat())
 
 # Larger per-channel draw for a reliability exercise

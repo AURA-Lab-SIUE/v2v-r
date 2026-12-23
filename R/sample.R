@@ -2,10 +2,12 @@
 #'
 #' Returns a balanced sample with `n_per_channel` rows from each distinct
 #' value of `chat$channel`. Channels with fewer than `n_per_channel` rows
-#' contribute all of their rows. Chapter 10 introduces this function as
-#' the pedagogically correct alternative to a naive
-#' `dplyr::slice_sample(n)`, which produces biased coverage when channels
-#' have unequal volume.
+#' contribute all of their rows. A plain `dplyr::slice_sample()` over the
+#' whole table covers channels unevenly, because their volumes differ.
+#'
+#' Chapter 10 teaches the same draw as a pipeline: `set.seed()`, then
+#' `group_by(channel) %>% slice_sample(n = 30) %>% ungroup()`. This function
+#' stays for work already written with it.
 #'
 #' @param chat A tibble with a `channel` column (typically the output of
 #'   [twitch_chat()]).
@@ -19,7 +21,7 @@
 #' @examples
 #' library(v2v)
 #'
-#' # Default: 100 messages from each of the 8 focal channels
+#' # Default: up to 100 messages from each channel
 #' sample_messages(twitch_chat())
 #'
 #' # Larger per-channel draw for a reliability exercise
