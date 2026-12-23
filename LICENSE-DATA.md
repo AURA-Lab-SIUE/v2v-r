@@ -12,7 +12,7 @@ commercially, as long as you give appropriate credit, link to the license, and
 indicate if changes were made. Suggested citation:
 
 Leith, A. P. (2026). v2v: Companion package for "From Vibes to Variables"
-(Version 0.3.2) [Data set and R package]. https://github.com/AURA-Lab-SIUE/v2v-r
+(Version 1.0.0) [Data set and R package]. https://github.com/AURA-Lab-SIUE/v2v-r
 
 The license covers the compilation: the sampling, cleaning, variable
 construction, and documentation. The underlying chat messages and stream

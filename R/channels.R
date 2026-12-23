@@ -30,7 +30,9 @@
 #' The table is built by `data-raw/build_channels.R` in the package source,
 #' which shows the full dplyr pipeline (count the snapshots per channel and
 #' category, keep each channel's most frequent one, take each channel's
-#' median viewers, and cut the bands).
+#' median viewers, and cut the bands). The first call in a session also prints
+#' the steps that set `main_game` and `is_gaming`, with the category list; set
+#' `options(v2v.show_equivalent = FALSE)` to turn that message off.
 #'
 #' @return A tibble with 50 rows and 6 columns: `channel`, `main_game`,
 #'   `is_gaming`, `channel_type` (a factor: gaming, non-gaming),
@@ -44,6 +46,24 @@
 twitch_channels <- function() {
   e <- new.env()
   utils::data("twitch_channels_sample", package = "v2v", envir = e)
+  show_equivalent("twitch_channels", paste(
+    "",
+    "  streams %>%",
+    "    filter(!is.na(game)) %>%",
+    "    count(channel, game) %>%",
+    "    group_by(channel) %>%",
+    "    slice_max(n, n = 1, with_ties = FALSE) %>%",
+    "    ungroup() %>%",
+    "    mutate(is_gaming = !(game %in% c(",
+    "      \"Art\", \"ASMR\", \"Beauty & Body Art\", \"Creative\", \"Food & Drink\",",
+    "      \"IRL\", \"Just Chatting\", \"Makers & Crafting\", \"Music\",",
+    "      \"Music & Performing Arts\", \"Science & Technology\",",
+    "      \"Sports & Fitness\", \"Talk Shows & Podcasts\", \"Travel & Outdoors\"",
+    "    ))) %>%",
+    "    select(channel, main_game = game, is_gaming)",
+    "It also adds the audience columns. See ?twitch_channels.",
+    sep = "\n"
+  ))
   tibble::as_tibble(e$twitch_channels_sample)
 }
 

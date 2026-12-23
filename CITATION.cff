@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this package in teaching or research, please cite it as below."
+type: software
+title: "v2v: Companion Package for 'From Vibes to Variables'"
+abstract: "Companion R package for the open textbook Vibes to Variables. Ships a stratified subset of a 2018 Twitch chat and stream dataset, scaffolding functions for student portfolios, and helpers for sampling, intercoder reliability, timestamp conversion, and one-line statistical tests."
+authors:
+  - family-names: Leith
+    given-names: Alex P.
+    email: aleith@siue.edu
+    orcid: "https://orcid.org/0000-0003-1310-6763"
+    affiliation: "AURA Lab, Southern Illinois University Edwardsville"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/AURA-Lab-SIUE/v2v-r"
+url: "https://aura-lab.siue.edu/v2v/"
+keywords:
+  - R
+  - research methods
+  - Twitch
+  - content analysis
+  - statistics education
+references:
+  - type: book
+    title: "Vibes to Variables: A Methods Package for Students New to Research, Stats, and Code"
+    authors:
+      - family-names: Leith
+        given-names: Alex P.
+    edition: "3rd"
+    year: 2026
+    publisher:
+      name: "SIUE AURA Lab"
+    url: "https://aura-lab.siue.edu/v2v/"

@@ -9,5 +9,8 @@ utils::globalVariables(c(
   "twitch_streams_sample",
   "channel",
   "ts",
-  "closest"
+  "closest",
+  "snapshot_ts",
+  # columns made inside crosstab() and flag_outliers()
+  "n", "share", "side", ".q1", ".q3", ".iqr"
 ))

@@ -1,8 +1,6 @@
 # Build pipeline: fixtures -> roxygen -> install -> tests
 # Run from the v2v package root.
 
-setwd("E:/Projects/SIM-Lab-SIUE/v2v")
-
 cat("=== 1. Building .rda fixtures from CSVs\n")
 source("data-raw/build_fixtures.R")
 

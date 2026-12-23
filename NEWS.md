@@ -1,3 +1,22 @@
+# v2v 1.0.0
+
+The first stable release, matched to the 3rd edition of *Vibes to Variables*. The functions and
+data are those of 0.3.9, with one message added; every call returns what it did.
+
+* `twitch_channels()` prints the dplyr steps behind `main_game` and `is_gaming`, with the list of
+  non-gaming categories, the first time you call it. Chapter 11 says it does, and it did not.
+* `citation("v2v")` returns the package and the book, and `CITATION.cff` gives GitHub the same
+  entries.
+* `?v2v` names the book by its published title, links the book's data dictionary (it pointed at a
+  vignette that does not exist), and lists the Chapter 11 to 14 helpers.
+* `theme_v2v()` works when ggplot2 is installed but not loaded with `library()`. It stopped with
+  `could not find function "%+replace%"`.
+* The help pages for `sample_messages()`, `clean_dates()`, and `join_chat_streams()` say what the
+  book says: the chapters teach the plain tidyverse calls, and these stay for earlier work.
+* The README quick start runs from top to bottom. Its last line used two coders' labels that were
+  never defined. The function table now covers every function the book teaches, by chapter.
+* `?twitch_chat_sample` no longer points at a file that is not in the package.
+
 # v2v 0.3.9
 
 Owner 2026-11-03 (q-20261103-0005 = A): the statistics blocks students read are also under the
