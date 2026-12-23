@@ -11,7 +11,7 @@ worksheet step is a single join:"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">v2v</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,9 @@ not a bug.</p>
 <p>The table is built by <code>data-raw/build_channels.R</code> in the package source,
 which shows the full dplyr pipeline (count the snapshots per channel and
 category, keep each channel's most frequent one, take each channel's
-median viewers, and cut the bands).</p>
+median viewers, and cut the bands). The first call in a session also prints
+the steps that set <code>main_game</code> and <code>is_gaming</code>, with the category list; set
+<code>options(v2v.show_equivalent = FALSE)</code> to turn that message off.</p>
     </div>
 
     <div class="section level2">

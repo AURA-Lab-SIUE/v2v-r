@@ -2,10 +2,12 @@
 
 For each row in `chat`, finds the most recent row in `streams` for the
 same channel where `streams$ts <= chat$ts` and attaches the snapshot's
-`game`, `viewers`, and (when present) `is_gaming` columns. This is the
-canonical Chapter 11 join pattern: students see that chat messages live
-in continuous time but stream metadata lives in periodic snapshots, and
-an asof join is the bridge.
+`game`, `viewers`, and (when present) `is_gaming` columns. Chat messages
+arrive in continuous time and stream metadata in periodic snapshots, and
+an asof join is the bridge. Chapter 11 teaches the same join with
+[`left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html)
+and [`join_by()`](https://dplyr.tidyverse.org/reference/join_by.html);
+this function stays for work already written with it.
 
 ## Usage
 

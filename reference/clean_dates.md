@@ -34,8 +34,8 @@ A POSIXct vector the same length as `x`.
 
 ## Details
 
-This is the headline conversion lesson of Chapter 11. The function
-exists to be teachable, not to hide the arithmetic: see
+Chapter 11 teaches this conversion with lubridate's `as_datetime()`;
+this function stays for work already written with it. See
 `body(clean_dates)`. The first call in a session also prints the
 tidyverse call that does the same thing,
 `lubridate::as_datetime(x / 1000, tz = "UTC")`; set

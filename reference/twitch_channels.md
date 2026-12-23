@@ -45,7 +45,10 @@ answer, not a bug.
 The table is built by `data-raw/build_channels.R` in the package source,
 which shows the full dplyr pipeline (count the snapshots per channel and
 category, keep each channel's most frequent one, take each channel's
-median viewers, and cut the bands).
+median viewers, and cut the bands). The first call in a session also
+prints the steps that set `main_game` and `is_gaming`, with the category
+list; set `options(v2v.show_equivalent = FALSE)` to turn that message
+off.
 
 ## Examples
 

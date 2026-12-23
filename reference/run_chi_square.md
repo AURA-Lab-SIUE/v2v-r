@@ -3,7 +3,6 @@
 Wraps [`stats::chisq.test()`](https://rdrr.io/r/stats/chisq.test.html)
 and computes Cramer's V as the effect-size measure. Prints a
 student-legible summary and returns the full results invisibly.
-Introduced in Chapter 13.
 
 ## Usage
 
@@ -33,6 +32,11 @@ A list (returned invisibly) with elements `chi_sq`, `df`, `p_value`,
 `cramers_v`, `interpretation`, and `raw`.
 
 ## Details
+
+Chapter 13 teaches the plain calls,
+[`chisq.test()`](https://rdrr.io/r/stats/chisq.test.html) and
+`effectsize::cramers_v()`; this helper stays for work already written
+with it.
 
 Cramer's V benchmarks (Cohen, 1988): 0.1 = small, 0.3 = medium, 0.5 =
 large.

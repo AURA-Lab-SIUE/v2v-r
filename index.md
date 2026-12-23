@@ -51,10 +51,11 @@ package is not used there.
   chapter.
 
 All source data was collected by the package author from public Twitch
-IRC and the public Twitch API in November 2018. Three published
-manuscripts have analyzed adjacent slices of this data infrastructure
-under an exempt-by-design IRB determination based on the public-channel
-basis.
+IRC and the public Twitch API in November 2018, during the author’s
+dissertation research at Michigan State University. That dissertation
+was filed with the university as not involving human subjects, with no
+IRB protocol. The messages are public chat, recorded without interaction
+with any user.
 
 ## Install
 
@@ -85,7 +86,10 @@ joined <- join_chat_streams(chat, streams)
 # Stratified sample for a coding exercise
 sample_messages(chat, n_per_channel = 50)
 
-# Compute intercoder reliability
+# Compute intercoder reliability: two coding rules applied to the same messages
+msgs    <- twitch_chat(channels = "bobross")
+coder_a <- grepl("LULW|Pog|OMEGALUL", msgs$message)
+coder_b <- grepl("LULW|Pog|OMEGALUL|Kappa", msgs$message)
 reliability(coder_a, coder_b, method = "kappa")
 ```
 
@@ -94,13 +98,32 @@ reliability(coder_a, coder_b, method = "kappa")
 | Function | Chapter | Purpose |
 |----|----|----|
 | [`setup()`](https://aura-lab-siue.github.io/v2v-r/reference/setup.md) | 2 | Validate the student toolchain (R packages, Quarto CLI, Git) |
-| [`new_portfolio()`](https://aura-lab-siue.github.io/v2v-r/reference/new_portfolio.md) | 2 | Scaffold a Quarto portfolio project with the canonical folder layout |
+| [`new_portfolio()`](https://aura-lab-siue.github.io/v2v-r/reference/new_portfolio.md) | 9 | Scaffold a Quarto portfolio project with the canonical folder layout |
 | [`twitch_chat()`](https://aura-lab-siue.github.io/v2v-r/reference/twitch_chat.md) | 9 | Load `twitch_chat_sample`, optionally filtered |
 | [`twitch_streams()`](https://aura-lab-siue.github.io/v2v-r/reference/twitch_streams.md) | 9 | Load `twitch_streams_sample`, optionally filtered |
-| [`sample_messages()`](https://aura-lab-siue.github.io/v2v-r/reference/sample_messages.md) | 10 | Stratified random sample by channel |
+| [`sample_messages()`](https://aura-lab-siue.github.io/v2v-r/reference/sample_messages.md) | 10 | Stratified random sample by channel. The chapter teaches the dplyr pipeline; kept for earlier work |
 | [`reliability()`](https://aura-lab-siue.github.io/v2v-r/reference/reliability.md) | 10 | Cohen’s kappa or Krippendorff’s alpha, with Landis & Koch labels |
-| [`clean_dates()`](https://aura-lab-siue.github.io/v2v-r/reference/clean_dates.md) | 11 | Convert bigint-millisecond timestamps to POSIXct |
-| [`join_chat_streams()`](https://aura-lab-siue.github.io/v2v-r/reference/join_chat_streams.md) | 11 | Asof-join chat to nearest-prior stream snapshot |
+| [`clean_dates()`](https://aura-lab-siue.github.io/v2v-r/reference/clean_dates.md) | 11 | Convert bigint-millisecond timestamps to POSIXct. The chapter teaches `as_datetime()`; kept for earlier work |
+| [`join_chat_streams()`](https://aura-lab-siue.github.io/v2v-r/reference/join_chat_streams.md) | 11 | Asof-join chat to nearest-prior stream snapshot. The chapter teaches [`left_join()`](https://dplyr.tidyverse.org/reference/mutate-joins.html); kept for earlier work |
+| [`twitch_channels()`](https://aura-lab-siue.github.io/v2v-r/reference/twitch_channels.md) | 11 | Load the channel lookup table: main game, gaming or not, viewer band |
+| [`twitch_viewers_over_time()`](https://aura-lab-siue.github.io/v2v-r/reference/twitch_viewers_over_time.md) | 12 | Load six-hour viewer totals by game category |
+| [`pretty_table()`](https://aura-lab-siue.github.io/v2v-r/reference/pretty_table.md) | 12 | Print a data frame as a formatted table |
+| [`theme_v2v()`](https://aura-lab-siue.github.io/v2v-r/reference/theme_v2v.md), [`scale_color_v2v()`](https://aura-lab-siue.github.io/v2v-r/reference/scale_v2v.md), [`scale_fill_v2v()`](https://aura-lab-siue.github.io/v2v-r/reference/scale_v2v.md) | 12 | Plot theme and colorblind-safe palette |
+| [`run_t_test()`](https://aura-lab-siue.github.io/v2v-r/reference/run_t_test.md), [`run_chi_square()`](https://aura-lab-siue.github.io/v2v-r/reference/run_chi_square.md) | 13 | One-line tests that print the statistic, the effect size, and the plain R call. The chapter teaches [`t.test()`](https://rdrr.io/r/stats/t.test.html) and [`chisq.test()`](https://rdrr.io/r/stats/chisq.test.html); kept for earlier work |
+| [`deploy_portfolio()`](https://aura-lab-siue.github.io/v2v-r/reference/deploy_portfolio.md) | 14 | Render the portfolio and publish it to GitHub Pages |
+
+The course hub also uses
+[`write_coding_form()`](https://aura-lab-siue.github.io/v2v-r/reference/write_coding_form.md),
+[`crosstab()`](https://aura-lab-siue.github.io/v2v-r/reference/crosstab.md),
+[`flag_outliers()`](https://aura-lab-siue.github.io/v2v-r/reference/flag_outliers.md),
+[`run_anova()`](https://aura-lab-siue.github.io/v2v-r/reference/run_anova.md),
+and
+[`run_regression()`](https://aura-lab-siue.github.io/v2v-r/reference/run_regression.md).
+Every function has a help page: type `?` and its name, such as
+[`?run_anova`](https://aura-lab-siue.github.io/v2v-r/reference/run_anova.md).
+When R prints an error you do not recognize,
+[`?common_errors`](https://aura-lab-siue.github.io/v2v-r/reference/common_errors.md)
+lists the frequent ones and their fixes.
 
 ## The data in 90 seconds
 

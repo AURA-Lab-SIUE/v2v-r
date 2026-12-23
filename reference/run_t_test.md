@@ -3,7 +3,7 @@
 Wraps [`stats::t.test()`](https://rdrr.io/r/stats/t.test.html) (Welch
 variant, unequal-variance default) and computes Cohen's d as the
 effect-size measure. Prints a student-legible summary and returns the
-full results invisibly for further inspection. Introduced in Chapter 13.
+full results invisibly for further inspection.
 
 ## Usage
 
@@ -37,6 +37,11 @@ underlying [`stats::t.test()`](https://rdrr.io/r/stats/t.test.html)
 result).
 
 ## Details
+
+Chapter 13 teaches the plain calls,
+[`t.test()`](https://rdrr.io/r/stats/t.test.html) and
+`effectsize::cohens_d()`; this helper stays for work already written
+with it.
 
 Cohen's d benchmarks (Cohen, 1988): 0.2 = small, 0.5 = medium, 0.8 =
 large. Below 0.2 is described as negligible.

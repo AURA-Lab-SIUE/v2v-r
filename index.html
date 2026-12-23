@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">v2v</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
 <strong><code>twitch_streams_sample</code></strong>: ~32,000 stream snapshots for the same 50 channels and the same collection window.</li>
 <li>A small set of pedagogical helpers the textbook introduces chapter by chapter.</li>
 </ul>
-<p>All source data was collected by the package author from public Twitch IRC and the public Twitch API in November 2018. Three published manuscripts have analyzed adjacent slices of this data infrastructure under an exempt-by-design IRB determination based on the public-channel basis.</p>
+<p>All source data was collected by the package author from public Twitch IRC and the public Twitch API in November 2018, during the author’s dissertation research at Michigan State University. That dissertation was filed with the university as not involving human subjects, with no IRB protocol. The messages are public chat, recorded without interaction with any user.</p>
 </div>
 <div class="section level2">
 <h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
@@ -110,7 +110,10 @@
 <span><span class="co"># Stratified sample for a coding exercise</span></span>
 <span><span class="fu"><a href="reference/sample_messages.html">sample_messages</a></span><span class="op">(</span><span class="va">chat</span>, n_per_channel <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Compute intercoder reliability</span></span>
+<span><span class="co"># Compute intercoder reliability: two coding rules applied to the same messages</span></span>
+<span><span class="va">msgs</span>    <span class="op">&lt;-</span> <span class="fu"><a href="reference/twitch_chat.html">twitch_chat</a></span><span class="op">(</span>channels <span class="op">=</span> <span class="st">"bobross"</span><span class="op">)</span></span>
+<span><span class="va">coder_a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"LULW|Pog|OMEGALUL"</span>, <span class="va">msgs</span><span class="op">$</span><span class="va">message</span><span class="op">)</span></span>
+<span><span class="va">coder_b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"LULW|Pog|OMEGALUL|Kappa"</span>, <span class="va">msgs</span><span class="op">$</span><span class="va">message</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/reliability.html">reliability</a></span><span class="op">(</span><span class="va">coder_a</span>, <span class="va">coder_b</span>, method <span class="op">=</span> <span class="st">"kappa"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -135,7 +138,7 @@
 </tr>
 <tr>
 <td><code><a href="reference/new_portfolio.html">new_portfolio()</a></code></td>
-<td>2</td>
+<td>9</td>
 <td>Scaffold a Quarto portfolio project with the canonical folder layout</td>
 </tr>
 <tr>
@@ -151,7 +154,7 @@
 <tr>
 <td><code><a href="reference/sample_messages.html">sample_messages()</a></code></td>
 <td>10</td>
-<td>Stratified random sample by channel</td>
+<td>Stratified random sample by channel. The chapter teaches the dplyr pipeline; kept for earlier work</td>
 </tr>
 <tr>
 <td><code><a href="reference/reliability.html">reliability()</a></code></td>
@@ -161,15 +164,50 @@
 <tr>
 <td><code><a href="reference/clean_dates.html">clean_dates()</a></code></td>
 <td>11</td>
-<td>Convert bigint-millisecond timestamps to POSIXct</td>
+<td>Convert bigint-millisecond timestamps to POSIXct. The chapter teaches <code>as_datetime()</code>; kept for earlier work</td>
 </tr>
 <tr>
 <td><code><a href="reference/join_chat_streams.html">join_chat_streams()</a></code></td>
 <td>11</td>
-<td>Asof-join chat to nearest-prior stream snapshot</td>
+<td>Asof-join chat to nearest-prior stream snapshot. The chapter teaches <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join()</a></code>; kept for earlier work</td>
+</tr>
+<tr>
+<td><code><a href="reference/twitch_channels.html">twitch_channels()</a></code></td>
+<td>11</td>
+<td>Load the channel lookup table: main game, gaming or not, viewer band</td>
+</tr>
+<tr>
+<td><code><a href="reference/twitch_viewers_over_time.html">twitch_viewers_over_time()</a></code></td>
+<td>12</td>
+<td>Load six-hour viewer totals by game category</td>
+</tr>
+<tr>
+<td><code><a href="reference/pretty_table.html">pretty_table()</a></code></td>
+<td>12</td>
+<td>Print a data frame as a formatted table</td>
+</tr>
+<tr>
+<td>
+<code><a href="reference/theme_v2v.html">theme_v2v()</a></code>, <code><a href="reference/scale_v2v.html">scale_color_v2v()</a></code>, <code><a href="reference/scale_v2v.html">scale_fill_v2v()</a></code>
+</td>
+<td>12</td>
+<td>Plot theme and colorblind-safe palette</td>
+</tr>
+<tr>
+<td>
+<code><a href="reference/run_t_test.html">run_t_test()</a></code>, <code><a href="reference/run_chi_square.html">run_chi_square()</a></code>
+</td>
+<td>13</td>
+<td>One-line tests that print the statistic, the effect size, and the plain R call. The chapter teaches <code><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">t.test()</a></code> and <code><a href="https://rdrr.io/r/stats/chisq.test.html" class="external-link">chisq.test()</a></code>; kept for earlier work</td>
+</tr>
+<tr>
+<td><code><a href="reference/deploy_portfolio.html">deploy_portfolio()</a></code></td>
+<td>14</td>
+<td>Render the portfolio and publish it to GitHub Pages</td>
 </tr>
 </tbody>
 </table>
+<p>The course hub also uses <code><a href="reference/write_coding_form.html">write_coding_form()</a></code>, <code><a href="reference/crosstab.html">crosstab()</a></code>, <code><a href="reference/flag_outliers.html">flag_outliers()</a></code>, <code><a href="reference/run_anova.html">run_anova()</a></code>, and <code><a href="reference/run_regression.html">run_regression()</a></code>. Every function has a help page: type <code>?</code> and its name, such as <code><a href="reference/run_anova.html">?run_anova</a></code>. When R prints an error you do not recognize, <code><a href="reference/common_errors.html">?common_errors</a></code> lists the frequent ones and their fixes.</p>
 </div>
 <div class="section level2">
 <h2 id="the-data-in-90-seconds">The data in 90 seconds<a class="anchor" aria-label="anchor" href="#the-data-in-90-seconds"></a>
@@ -246,7 +284,7 @@
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://github.com/AURA-Lab-SIUE/v2v-r/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/AURA-Lab-SIUE/v2v-r/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
-<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
+<li><a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></li>
 </ul>
 </div>
 

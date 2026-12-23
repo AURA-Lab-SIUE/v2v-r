@@ -1,5 +1,40 @@
 # Changelog
 
+## v2v 1.0.0
+
+The first stable release, matched to the 3rd edition of *Vibes to
+Variables*. The functions and data are those of 0.3.9, with one message
+added; every call returns what it did.
+
+- [`twitch_channels()`](https://aura-lab-siue.github.io/v2v-r/reference/twitch_channels.md)
+  prints the dplyr steps behind `main_game` and `is_gaming`, with the
+  list of non-gaming categories, the first time you call it. Chapter 11
+  says it does, and it did not.
+- `citation("v2v")` returns the package and the book, and `CITATION.cff`
+  gives GitHub the same entries.
+- [`?v2v`](https://aura-lab-siue.github.io/v2v-r/reference/v2v-package.md)
+  names the book by its published title, links the book’s data
+  dictionary (it pointed at a vignette that does not exist), and lists
+  the Chapter 11 to 14 helpers.
+- [`theme_v2v()`](https://aura-lab-siue.github.io/v2v-r/reference/theme_v2v.md)
+  works when ggplot2 is installed but not loaded with
+  [`library()`](https://rdrr.io/r/base/library.html). It stopped with
+  `could not find function "%+replace%"`.
+- The help pages for
+  [`sample_messages()`](https://aura-lab-siue.github.io/v2v-r/reference/sample_messages.md),
+  [`clean_dates()`](https://aura-lab-siue.github.io/v2v-r/reference/clean_dates.md),
+  [`join_chat_streams()`](https://aura-lab-siue.github.io/v2v-r/reference/join_chat_streams.md),
+  [`run_t_test()`](https://aura-lab-siue.github.io/v2v-r/reference/run_t_test.md),
+  and
+  [`run_chi_square()`](https://aura-lab-siue.github.io/v2v-r/reference/run_chi_square.md)
+  say what the book says: the chapters teach the plain calls, and these
+  stay for earlier work.
+- The README quick start runs from top to bottom. Its last line used two
+  coders’ labels that were never defined. The function table now covers
+  every function the book teaches, by chapter.
+- [`?twitch_chat_sample`](https://aura-lab-siue.github.io/v2v-r/reference/twitch_chat_sample.md)
+  no longer points at a file that is not in the package.
+
 ## v2v 0.3.9
 
 Owner 2026-11-03 (q-20261103-0005 = A): the statistics blocks students

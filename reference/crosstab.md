@@ -38,6 +38,23 @@ function prints that equivalent the first time it runs.
 
 ``` r
 analysis <- dplyr::left_join(twitch_chat(), twitch_channels(), by = "channel")
+#> twitch_channels() is the same as: 
+#>   streams %>%
+#>     filter(!is.na(game)) %>%
+#>     count(channel, game) %>%
+#>     group_by(channel) %>%
+#>     slice_max(n, n = 1, with_ties = FALSE) %>%
+#>     ungroup() %>%
+#>     mutate(is_gaming = !(game %in% c(
+#>       "Art", "ASMR", "Beauty & Body Art", "Creative", "Food & Drink",
+#>       "IRL", "Just Chatting", "Makers & Crafting", "Music",
+#>       "Music & Performing Arts", "Science & Technology",
+#>       "Sports & Fitness", "Talk Shows & Podcasts", "Travel & Outdoors"
+#>     ))) %>%
+#>     select(channel, main_game = game, is_gaming) %>%
+#>     right_join(distinct(streams, channel), by = "channel")
+#> It also adds the audience columns. See ?twitch_channels.
+#> This message is displayed once per session.
 crosstab(analysis, viewer_band, channel_type)
 #> crosstab() is the same as: count(viewer_band, channel_type) then pivot_wider(names_from = channel_type, values_from = n, values_fill = 0)
 #> This message is displayed once per session.
