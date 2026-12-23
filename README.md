@@ -25,7 +25,7 @@ A sibling template, [mc427-codespace](https://github.com/AURA-Lab-SIUE/mc427-cod
 - **`twitch_streams_sample`**: ~32,000 stream snapshots for the same 50 channels and the same collection window.
 - A small set of pedagogical helpers the textbook introduces chapter by chapter.
 
-All source data was collected by the package author from public Twitch IRC and the public Twitch API in November 2018. Three published manuscripts have analyzed adjacent slices of this data infrastructure under an exempt-by-design IRB determination based on the public-channel basis.
+All source data was collected by the package author from public Twitch IRC and the public Twitch API in November 2018, during the author's dissertation research at Michigan State University. That dissertation was filed with the university as not involving human subjects, with no IRB protocol. The messages are public chat, recorded without interaction with any user.
 
 ## Install
 
