@@ -77,7 +77,7 @@ reliability(coder_a, coder_b, method = "kappa")
 | `twitch_viewers_over_time()` | 12 | Load six-hour viewer totals by game category |
 | `pretty_table()` | 12 | Print a data frame as a formatted table |
 | `theme_v2v()`, `scale_color_v2v()`, `scale_fill_v2v()` | 12 | Plot theme and colorblind-safe palette |
-| `run_t_test()`, `run_chi_square()` | 13 | One-line tests that print the statistic, the effect size, and the plain R call |
+| `run_t_test()`, `run_chi_square()` | 13 | One-line tests that print the statistic, the effect size, and the plain R call. The chapter teaches `t.test()` and `chisq.test()`; kept for earlier work |
 | `deploy_portfolio()` | 14 | Render the portfolio and publish it to GitHub Pages |
 
 The course hub also uses `write_coding_form()`, `crosstab()`, `flag_outliers()`, `run_anova()`, and `run_regression()`. Every function has a help page: type `?` and its name, such as `?run_anova`. When R prints an error you do not recognize, `?common_errors` lists the frequent ones and their fixes.

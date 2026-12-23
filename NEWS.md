@@ -11,8 +11,9 @@ data are those of 0.3.9, with one message added; every call returns what it did.
   vignette that does not exist), and lists the Chapter 11 to 14 helpers.
 * `theme_v2v()` works when ggplot2 is installed but not loaded with `library()`. It stopped with
   `could not find function "%+replace%"`.
-* The help pages for `sample_messages()`, `clean_dates()`, and `join_chat_streams()` say what the
-  book says: the chapters teach the plain tidyverse calls, and these stay for earlier work.
+* The help pages for `sample_messages()`, `clean_dates()`, `join_chat_streams()`, `run_t_test()`, and
+  `run_chi_square()` say what the book says: the chapters teach the plain calls, and these stay for
+  earlier work.
 * The README quick start runs from top to bottom. Its last line used two coders' labels that were
   never defined. The function table now covers every function the book teaches, by chapter.
 * `?twitch_chat_sample` no longer points at a file that is not in the package.

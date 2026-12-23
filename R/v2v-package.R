@@ -23,7 +23,7 @@
 #'  - [twitch_channels()] loads the channel lookup table (Chapter 11)
 #'  - [twitch_viewers_over_time()] loads six-hour viewer totals (Chapter 12)
 #'  - [pretty_table()] and [theme_v2v()] format tables and plots (Chapter 12)
-#'  - [run_t_test()] and [run_chi_square()] run the two tests (Chapter 13)
+#'  - [run_t_test()] and [run_chi_square()] run the two tests (kept for earlier work)
 #'  - [deploy_portfolio()] publishes the project to GitHub Pages (Chapter 14)
 #'
 #' @section Citation:

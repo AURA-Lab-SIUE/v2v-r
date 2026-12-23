@@ -33,7 +33,7 @@ metadata. The book's data dictionary has the full schema and provenance:
 \item \code{\link[=twitch_channels]{twitch_channels()}} loads the channel lookup table (Chapter 11)
 \item \code{\link[=twitch_viewers_over_time]{twitch_viewers_over_time()}} loads six-hour viewer totals (Chapter 12)
 \item \code{\link[=pretty_table]{pretty_table()}} and \code{\link[=theme_v2v]{theme_v2v()}} format tables and plots (Chapter 12)
-\item \code{\link[=run_t_test]{run_t_test()}} and \code{\link[=run_chi_square]{run_chi_square()}} run the two tests (Chapter 13)
+\item \code{\link[=run_t_test]{run_t_test()}} and \code{\link[=run_chi_square]{run_chi_square()}} run the two tests (kept for earlier work)
 \item \code{\link[=deploy_portfolio]{deploy_portfolio()}} publishes the project to GitHub Pages (Chapter 14)
 }
 }

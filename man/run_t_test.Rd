@@ -24,9 +24,11 @@ underlying \code{\link[stats:t.test]{stats::t.test()}} result).
 Wraps \code{\link[stats:t.test]{stats::t.test()}} (Welch variant, unequal-variance default) and
 computes Cohen's d as the effect-size measure. Prints a student-legible
 summary and returns the full results invisibly for further inspection.
-Introduced in Chapter 13.
 }
 \details{
+Chapter 13 teaches the plain calls, \code{t.test()} and \code{effectsize::cohens_d()};
+this helper stays for work already written with it.
+
 Cohen's d benchmarks (Cohen, 1988): 0.2 = small, 0.5 = medium, 0.8 = large.
 Below 0.2 is described as negligible.
 }

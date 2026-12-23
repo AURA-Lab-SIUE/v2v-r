@@ -60,7 +60,8 @@ twitch_channels <- function() {
     "      \"Music & Performing Arts\", \"Science & Technology\",",
     "      \"Sports & Fitness\", \"Talk Shows & Podcasts\", \"Travel & Outdoors\"",
     "    ))) %>%",
-    "    select(channel, main_game = game, is_gaming)",
+    "    select(channel, main_game = game, is_gaming) %>%",
+    "    right_join(distinct(streams, channel), by = \"channel\")",
     "It also adds the audience columns. See ?twitch_channels.",
     sep = "\n"
   ))
