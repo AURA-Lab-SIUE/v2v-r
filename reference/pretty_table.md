@@ -49,9 +49,9 @@ mtcars %>%
 #> <caption>Miles per gallon by cylinder count</caption>
 #>  <thead>
 #>   <tr>
-#>    <th style="text-align:right;"> cyl </th>
-#>    <th style="text-align:right;"> mean_mpg </th>
-#>    <th style="text-align:right;"> n </th>
+#>    <th scope="col" style="text-align:right;"> cyl </th>
+#>    <th scope="col" style="text-align:right;"> mean_mpg </th>
+#>    <th scope="col" style="text-align:right;"> n </th>
 #>   </tr>
 #>  </thead>
 #> <tbody>

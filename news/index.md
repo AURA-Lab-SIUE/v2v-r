@@ -1,5 +1,12 @@
 # Changelog
 
+## v2v (development version)
+
+- [`theme_v2v()`](https://aura-lab-siue.github.io/v2v-r/reference/theme_v2v.md)
+  leaves room around the panel names that
+  [`facet_wrap()`](https://ggplot2.tidyverse.org/reference/facet_wrap.html)
+  prints. The bottom of letters such as g and y was cut off.
+
 ## v2v 1.0.0
 
 The first stable release, matched to the 3rd edition of *Vibes to

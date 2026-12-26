@@ -11,14 +11,14 @@ Source:
 [`inst/CITATION`](https://github.com/AURA-Lab-SIUE/v2v-r/blob/main/inst/CITATION)
 
 Leith, A. P. (2026). v2v: Companion package for 'From Vibes to
-Variables' (Version 1.0.0) \[R package\].
+Variables' (Version 1.0.0.9000) \[R package\].
 https://github.com/AURA-Lab-SIUE/v2v-r
 
     @Manual{,
       title = {v2v: Companion Package for 'From Vibes to Variables'},
       author = {Alex P. Leith},
       year = {2026},
-      note = {R package version 1.0.0},
+      note = {R package version 1.0.0.9000},
       organization = {SIUE AURA Lab},
       url = {https://github.com/AURA-Lab-SIUE/v2v-r},
     }
