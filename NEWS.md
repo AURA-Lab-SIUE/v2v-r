@@ -1,3 +1,8 @@
+# v2v (development version)
+
+* `theme_v2v()` leaves room around the panel names that `facet_wrap()` prints. The bottom of letters
+  such as g and y was cut off.
+
 # v2v 1.0.0
 
 The first stable release, matched to the 3rd edition of *Vibes to Variables*. The functions and

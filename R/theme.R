@@ -51,9 +51,10 @@ theme_v2v <- function(base_size = 12, base_family = "") {
                                                hjust = 1, margin = ggplot2::margin(t = 8)),
       # Generous plot margins
       plot.margin      = ggplot2::margin(12, 12, 12, 12),
-      # Facet labels: understated
+      # Facet labels: understated, with room above and below so no letter is cut off
       strip.text       = ggplot2::element_text(size = base_size * 0.85, face = "bold",
-                                               color = "#444444"),
+                                               color = "#444444",
+                                               margin = ggplot2::margin(5, 5, 5, 5)),
       strip.background = ggplot2::element_rect(fill = "#f5f5f5", color = NA),
       complete = TRUE
     )
